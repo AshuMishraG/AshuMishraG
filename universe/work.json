@@ -1,0 +1,52 @@
+{
+  "links": [
+    ["portfolio", "3D Portfolio", "https://ashumishrag.pages.dev"],
+    ["resume", "Resume", "https://ashumishrag.github.io/Resume/resume.pdf"],
+    ["linkedin", "LinkedIn", "https://linkedin.com/in/ashumishrag"],
+    ["x", "X", "https://x.com/AshuMishraG1"],
+    ["leetcode", "LeetCode", "https://leetcode.com/u/AshuMishraG/"]
+  ],
+  "certificates": [
+    {"id": "physics", "at": "IIT Kanpur", "name": "Learning Physics Through Simple Experiments", "by": "Prof. H. C. Verma", "url": "https://ashumishrag.github.io/Resume/Learning_Physics_IIT_Kanpur.pdf"},
+    {"id": "marketing", "at": "IIT Roorkee", "name": "Global Marketing Management", "by": "NPTEL", "mark": "Top 2%", "url": "https://ashumishrag.github.io/Resume/Global_Marketing_Management.pdf"},
+    {"id": "supply", "at": "IIT Kharagpur", "name": "Supply Chain Analytics", "by": "NPTEL", "mark": "Elite", "full": "Modelling and Analytics for Supply Chain Management", "url": "https://ashumishrag.github.io/Resume/ModellingAndAnalyticsForSupplyChainManagement.pdf"},
+    {"id": "iot", "at": "CU Boulder", "name": "Industrial IoT Markets and Security", "by": "Coursera", "url": "https://ashumishrag.github.io/Resume/IOTCoursera.pdf"},
+    {"id": "matlab", "at": "MathWorks", "name": "MATLAB Onramp", "by": "Self-paced course", "url": "https://ashumishrag.github.io/Resume/MATLABOnRamp.pdf"},
+    {"id": "simulink", "at": "MathWorks", "name": "Simulink Onramp", "by": "Self-paced course", "url": "https://ashumishrag.github.io/Resume/SIMULINKOnRamp.pdf"}
+  ],
+  "more": [
+    {"id": "claude", "name": "Anthropic", "text": "14 courses: Claude API, Claude Code, MCP, AI Fluency and more.", "tag": "14 certificates", "url": "https://ashumishrag.github.io/Resume/Anthropic_Courses.pdf"},
+    {"id": "tennis", "name": "Table Tennis", "text": "Winner twice at VIT Bhopal, at the Aarambh and AdVITya fests.", "tag": "2 certificates", "url": "https://ashumishrag.github.io/Resume/Table_Tennis.pdf"}
+  ],
+  "work": [
+    {"place": "Own Health", "role": "Head of Engineering & AI", "url": "https://ownhealth.eu",
+     "text": "The bank account for personal health data, **[live on Google Play](https://play.google.com/store/apps/details?id=com.ownhealth.app)**. An assistant that cites medical guidelines, documents and lab values turned into one timeline, and privacy that starts on the phone."},
+    {"place": "SAITS", "role": "Head of AI & Engineering", "url": "https://saits.ai/en", "projects": [
+      {"id": "lastos", "name": "LastOS Deal Suite", "text": "Agents scan the property market and underwrite. People approve.", "tag": "Live", "url": "https://lastos.ai/en"},
+      {"id": "gis", "name": "GIS Explorer", "text": "3.36 million Swiss buildings on a map, 631,000 with potential.", "tag": "Live", "url": "https://saits.ai/en/products#gis-explorer"},
+      {"id": "aips", "name": "AIPS", "text": "One system for a building project, from the subcontractor to the buyer.", "tag": "Live", "url": "https://aips.lastos.ai"},
+      {"id": "ballons", "name": "Ballons", "text": "Five apps that make marketing videos for small businesses.", "tag": "Live", "url": "https://www.ballons.ai"},
+      {"id": "tender", "name": "Tender Manager", "text": "Reads cost, area and award criteria out of public tenders for architects.", "tag": "Live", "url": "https://saits.ai/en/products#akquise-portal"},
+      {"id": "replyright", "name": "ReplyRight", "text": "Drafts answers to customer questions. A person approves each one.", "tag": "In-house", "url": "https://saits.ai/en"}]},
+    {"place": "Barsys", "role": "Senior AI/ML Engineer", "url": "https://barsys.com", "projects": [
+      {"id": "bond", "name": "Bond", "text": "The AI bartender in the cocktail machines, now a team of agents.", "tag": "Live", "url": "https://barsys.com/us/product/barsys-360"},
+      {"id": "support", "name": "Support Agent", "text": "Resolves tickets on its own across six channels, behind guardrails.", "tag": "In-house", "url": "https://barsys.com"}]},
+    {"place": "TheAgentic", "role": "Lead AI Developer", "url": "https://theagentic.ai", "projects": [
+      {"id": "aligners", "name": "Value Aligners", "text": "A virtual security officer that writes full reports from a knowledge graph.", "tag": "Live", "url": "https://www.valuealigners.com"},
+      {"id": "nische", "name": "Nische", "text": "A college admissions guide with its own research agent.", "tag": "Live", "url": "https://nishe.netlify.app"},
+      {"id": "wizearly", "name": "Wizearly", "text": "Tells a school early which student is struggling, and why.", "tag": "Live", "url": "https://wizearly.ai"},
+      {"id": "freightx", "name": "FreightX", "text": "Email agents that find the right thread for every load.", "tag": "Live", "url": "https://www.freightx.ai"},
+      {"id": "cortexon", "name": "CortexON", "text": "An open source AI agent. I worked on its orchestrator.", "tag": "Code", "url": "https://github.com/TheAgenticAI/CortexON"},
+      {"id": "research", "name": "Deep Research", "text": "Two engines, for company attack surfaces and for ten US cities.", "tag": "In-house", "url": "https://theagentic.ai"}]},
+    {"place": "ibentosAI", "role": "AI Researcher", "url": "https://ibentos.com", "projects": [
+      {"id": "teacher", "name": "3D AI Teacher", "text": "Two avatars in a virtual classroom who answer students aloud.", "tag": "Live", "url": "https://ai-manavrachna-teacher.vercel.app"},
+      {"id": "exam", "name": "Exam Generator", "text": "Writes question papers and draws the pictures for them.", "tag": "In-house", "url": "https://ibentos.com"}]},
+    {"place": "D2i Technology", "role": "Software Engineer Intern", "url": "https://d2itechnology.com", "projects": [
+      {"id": "pumps", "name": "The Pumping Site", "text": "A Raspberry Pi reads the Siemens controller and shows every pump live in Grafana.", "tag": "In-house", "url": "https://d2itechnology.com"}]},
+    {"place": "On my own", "projects": [
+      {"id": "partner", "name": "Spiritual Partner", "text": "An AI companion. One good question instead of ten answers.", "tag": "Website", "url": "https://monk.aipsychosisclub.com"},
+      {"id": "organism", "name": "The Organism", "text": "A home server that runs its own AI models and repairs what it can.", "tag": "At home", "url": "https://ashumishrag.pages.dev"},
+      {"id": "zyrolab", "name": "ZyroLab", "text": "The site and agent backend of a small software studio.", "tag": "Live", "url": "https://www.zyrolab.com"},
+      {"id": "avatar", "name": "3D Avatar", "text": "A 3D avatar in the browser, with Three.js and the OpenAI API.", "tag": "Code", "url": "https://github.com/AshuMishraG/3DavatarOpenAI"}]}
+  ]
+}

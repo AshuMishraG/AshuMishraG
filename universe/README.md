@@ -9,13 +9,17 @@ Draws the pictures on my profile page from public GitHub data. Plain Python, no 
 | `stack.py` | what I build with as a turning globe |
 | `ring.py` | the last 52 weeks as a ring of towers |
 | `buttons.py` | the links under the galaxy |
+| `cards.py` | certificates and projects as cards, each with its own constellation |
 | `core.py` | calendar, lettering, starfield, colours |
 | `profile.json` | the words; a title with a date appears by itself on that day |
+| `work.json` | the links, certificates and projects |
+| `page.py` | writes the page itself from `work.json` |
 
 ```sh
 pip install -r universe/requirements.txt
 python universe/build.py --out dist            # asks GitHub for the calendar
 python universe/build.py --out dist --offline  # uses the saved one
+python universe/page.py                        # after a change in work.json
 ```
 
 The gas of the galaxy is rendered as light (about 1.3 million particles, bloom, tone mapping) into a picture of the disk
