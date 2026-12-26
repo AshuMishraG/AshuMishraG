@@ -1,0 +1,15 @@
+{
+  "name": "Ashutosh Mishra",
+  "line": {"2026-04-01": "Head of AI & Engineering", "2027-01-01": "Head of Engineering & AI"},
+  "worlds": [
+    {"name": "D2i Technology", "look": "rock"},
+    {"name": "ibentosAI", "look": "violet"},
+    {"name": "TheAgentic", "look": "amber"},
+    {"name": "Barsys", "look": "teal"},
+    {"name": "SAITS", "look": "red"},
+    {"name": "Own Health", "look": "earth", "starts": "2027-01-01"}
+  ],
+  "stack": ["Python", "TypeScript", "Rust", "Next.js", "React Native", "Three.js", "FastAPI", "NestJS", "Django", "PostgreSQL", "SurrealDB", "Neo4j", "Qdrant", "pgvector", "Redis",
+            "LangGraph", "Pydantic AI", "Langfuse", "MCP", "RAG", "Agents", "Evals", "LoRA", "Bedrock", "Hugging Face", "AWS", "Terraform", "Docker", "Proxmox", "Cloudflare", "Tailscale",
+            "GitHub Actions", "Playwright", "Grafana", "Raspberry Pi", "Siemens S7"]
+}

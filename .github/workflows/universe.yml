@@ -1,0 +1,52 @@
+# Redraws the profile page and looks after itself. Nothing here needs a yearly update:
+# no third-party actions to age, no fixed versions, two sources for the numbers, and new years,
+# languages and places appear by themselves. If a run fails, the last good pictures stay online.
+name: universe
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["universe/**", ".github/workflows/universe.yml"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: universe
+  cancel-in-progress: true
+
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the code
+        run: git clone -q --depth 1 "https://github.com/${{ github.repository }}.git" page
+
+      - name: Draw
+        run: |
+          python3 -m venv tools
+          for try in 1 2 3; do tools/bin/pip install -q -r page/universe/requirements.txt && break; sleep 20; done
+          for try in 1 2 3; do tools/bin/python page/universe/build.py --out dist && break; [ "$try" = 3 ] && exit 1; sleep 60; done
+
+      - name: Put the pictures on the output branch
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Redraw the universe"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" output
+
+      - name: Stay switched on
+        if: always()
+        # GitHub pauses scheduled jobs after 60 quiet days; switching the job on again resets that clock
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/universe.yml/enable" || true
