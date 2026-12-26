@@ -11,7 +11,7 @@
 
 <div align="center">
 
-**[3D Portfolio](https://ashumishrag.pages.dev)** &nbsp;·&nbsp; **[Resume](https://ashumishrag.github.io/Resume/resume.pdf)** &nbsp;·&nbsp; **[LinkedIn](https://linkedin.com/in/ashumishrag)** &nbsp;·&nbsp; **[X](https://x.com/AshuMishraG1)** &nbsp;·&nbsp; **[LeetCode](https://leetcode.com/u/AshuMishraG/)**
+<a href="https://ashumishrag.pages.dev"><img src="https://raw.githubusercontent.com/AshuMishraG/AshuMishraG/output/button-portfolio.svg" height="40" alt="3D Portfolio"></a> <a href="https://ashumishrag.github.io/Resume/resume.pdf"><img src="https://raw.githubusercontent.com/AshuMishraG/AshuMishraG/output/button-resume.svg" height="40" alt="Resume"></a> <a href="https://linkedin.com/in/ashumishrag"><img src="https://raw.githubusercontent.com/AshuMishraG/AshuMishraG/output/button-linkedin.svg" height="40" alt="LinkedIn"></a> <a href="https://x.com/AshuMishraG1"><img src="https://raw.githubusercontent.com/AshuMishraG/AshuMishraG/output/button-x.svg" height="40" alt="X"></a> <a href="https://leetcode.com/u/AshuMishraG/"><img src="https://raw.githubusercontent.com/AshuMishraG/AshuMishraG/output/button-leetcode.svg" height="40" alt="LeetCode"></a>
 
 I build AI agents and the infrastructure they run on, and I stay responsible for them once they are live.
 

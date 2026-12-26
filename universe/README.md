@@ -8,6 +8,7 @@ Draws the pictures on my profile page from public GitHub data. Plain Python, no 
 | `panel.py` | the second picture: the next two side by side, on a phone one above the other |
 | `stack.py` | what I build with as a turning globe |
 | `ring.py` | the last 52 weeks as a ring of towers |
+| `buttons.py` | the links under the galaxy |
 | `core.py` | calendar, lettering, starfield, colours |
 | `profile.json` | the words; a title with a date appears by itself on that day |
 

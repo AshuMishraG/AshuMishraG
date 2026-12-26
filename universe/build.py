@@ -4,6 +4,7 @@ import pathlib
 import xml.etree.ElementTree as ET
 from concurrent.futures import ProcessPoolExecutor
 
+import buttons
 import galaxy
 import panel
 from core import CALM, STILL, load_days, load_profile
@@ -35,4 +36,7 @@ if __name__ == "__main__":
             (out / name).write_text(svg)
             (out / name.replace(".svg", "-still.svg")).write_text(svg.replace(CALM, STILL))
             print(f"{name:20} {len(svg) / 1024:6.0f} KB")
+    for name, svg in buttons.build().items():
+        ET.fromstring(svg)
+        (out / name).write_text(svg)
     print(f"{sum(days.values()):,} contributions, {sum(1 for n in days.values() if n)} active days, up to {max(days)}")

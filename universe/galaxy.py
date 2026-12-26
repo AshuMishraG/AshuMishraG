@@ -148,8 +148,8 @@ CSS = SKY_CSS + (
 
 
 def build(days, profile, phone=False):
-    w, h = (640, 700) if phone else (1280, 470)
-    cx, cy, radius, tilt, roll = (325, 450, 380, 0.46, -14) if phone else (850, 258, 560, 0.40, -11)
+    w, h = (640, 700) if phone else (1280, 436)
+    cx, cy, radius, tilt, roll = (325, 450, 380, 0.46, -14) if phone else (850, 238, 545, 0.385, -11)
     disk = render_disk(days, 1000 if phone else 1500)
     levels = {-2: [], -1: [], 0: [], 1: [], 2: []}
     today = max(days)
@@ -188,8 +188,8 @@ def build(days, profile, phone=False):
                  f'<path d="{text(profile["line"], 320, 234, 27, 400, .02, "middle")}" fill="{SAFFRON}"/>',
                  f'<path d="{text(facts[0], 320, 644, 25, 500, .01, "middle")}{text(facts[1], 320, 677, 25, 400, .01, "middle")}" fill="{STAR}" opacity=".86"/>']
     else:
-        body += [f'<rect width="620" height="{h}" fill="url(#fade)"/>', constellation(72, 46, 8.0, 36),
-                 f'<path d="{text(profile["name"], 68, 228, 58, 500)}" fill="{STAR}"/>', f'<path d="{text(profile["line"], 71, 270, 28, 400, .02)}" fill="{SAFFRON}"/>',
-                 f'<path d="{text(facts[0], 71, 394, 23, 500, .01)}{text("Every active day is a star", 71, 426, 23, 400, .01)}" fill="{STAR}" opacity=".86"/>']
+        body += [f'<rect width="620" height="{h}" fill="url(#fade)"/>', constellation(72, 38, 7.8, 36),
+                 f'<path d="{text(profile["name"], 68, 214, 58, 500)}" fill="{STAR}"/>', f'<path d="{text(profile["line"], 71, 255, 28, 400, .02)}" fill="{SAFFRON}"/>',
+                 f'<path d="{text(facts[0], 71, 366, 23, 500, .01)}{text("Every active day is a star", 71, 397, 23, 400, .01)}" fill="{STAR}" opacity=".86"/>']
     title = f"{profile['name']}, Engineer Monk: a turning galaxy in which every active day on GitHub is a star ({facts[0]})"
     return frame(w, h, title, CSS, defs, "".join(body), (cx / w, cy / h))
