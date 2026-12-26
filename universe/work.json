@@ -36,7 +36,7 @@
       {"id": "teacher", "name": "3D AI Teacher", "text": "Two avatars in a virtual classroom who answer students aloud.", "tag": "Live", "url": "https://ai-manavrachna-teacher.vercel.app"},
       {"id": "exam", "name": "Exam Generator", "text": "Writes question papers and draws the pictures for them.", "tag": "In-house", "url": "https://ibentos.com"}]},
     {"place": "D2i Technology", "role": "Software Engineer Intern", "url": "https://d2itechnology.com", "projects": [
-      {"id": "pumps", "name": "The Pumping Site", "text": "A Raspberry Pi reads the Siemens controller and shows every pump live in Grafana.", "tag": "In-house", "url": "https://d2itechnology.com"}]},
+      {"id": "pumps", "name": "The Pumping Site", "text": "Every pump live in Grafana, from a Siemens PLC via a Raspberry Pi.", "tag": "In-house", "url": "https://d2itechnology.com"}]},
     {"place": "On my own", "projects": [
       {"id": "partner", "name": "Spiritual Partner", "text": "An AI companion. One good question instead of ten answers.", "tag": "Website", "url": "https://monk.aipsychosisclub.com"},
       {"id": "organism", "name": "The Organism", "text": "A home server that runs its own AI models and repairs what it can.", "tag": "At home", "url": "https://ashumishrag.pages.dev"},

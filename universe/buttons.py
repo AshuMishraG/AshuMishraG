@@ -23,12 +23,17 @@ def build():
         lettered = name != "x"  # the X is its own name
         w = round(16 + ICON + (10 + advance(label, SIZE, 500, .01) if lettered else 0) + 18)
         words = f'<path d="{text(label, 16 + ICON + 10, 29, SIZE, 500, .01)}" fill="{STAR}"/>' if lettered else ""
-        out[f"button-{name}.svg"] = (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {HEIGHT}" width="{w}" height="{HEIGHT}" role="img"><title>{label}</title><defs>'
+        picture = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" @ role="img"><title>{label}</title><defs>'
             f'<linearGradient id="b" x2="0" y2="1"><stop offset="0" stop-color="#1a2348"/><stop offset="1" stop-color="{DEEP}"/></linearGradient>'
             f'<linearGradient id="e" x2="1" y2="1"><stop offset="0" stop-color="{SAFFRON}"/><stop offset=".55" stop-color="{SAFFRON}" stop-opacity=".28"/><stop offset="1" stop-color="{SAFFRON}" stop-opacity=".75"/></linearGradient>'
             f'<clipPath id="c"><rect width="{w}" height="{HEIGHT}" rx="{HEIGHT / 2}"/></clipPath></defs>'
             f'<g clip-path="url(#c)"><rect width="{w}" height="{HEIGHT}" fill="url(#b)"/>{sky(w, HEIGHT, 40 + seed, w // 6)}</g>'
             f'<rect x=".8" y=".8" width="{w - 1.6}" height="{HEIGHT - 1.6}" rx="{HEIGHT / 2 - .8}" fill="none" stroke="url(#e)" stroke-width="1.6"/>'
             f'<g transform="translate({16 if lettered else 17} {(HEIGHT - ICON) / 2}) scale({ICON / 24:.4f})">{mark}</g>{words}</svg>')
+        for end, tall, clear in (("", 40, 5), ("-phone", 31, 4)):  # the clear space is part of the picture: GitHub allows no margins
+            k = tall / HEIGHT
+            air = clear / k
+            size = f'viewBox="{-air:.2f} {-air:.2f} {w + 2 * air:.2f} {HEIGHT + 2 * air:.2f}" width="{w * k + 2 * clear:.1f}" height="{tall + 2 * clear}"'
+            out[f"button-{name}{end}.svg"] = picture.replace("@", size, 1)
     return out

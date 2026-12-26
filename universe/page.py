@@ -21,29 +21,25 @@ def scene(name, url, alt):
 """
 
 
-def project(p, alone):
-    name = f'{RAW}/project-{p["id"]}'
-    return (f'<a href="{p["url"]}"><picture><source media="(max-width: 640px)" srcset="{name}-phone.svg">'
-            f'<img src="{name}.svg" width="{824 if alone else 410}" alt="{p["name"]}: {p["text"]}"></picture></a>')
-
-
-def certificate(c):  # no width here: the picture brings its own, so a phone gets two in a row and a desktop all four
-    name = f'{RAW}/cert-{c["id"]}'
-    return (f'<a href="{c["url"]}"><picture><source media="(max-width: 640px)" srcset="{name}-phone.svg">'
-            f'<img src="{name}.svg" alt="{c.get("full", c["name"])}, {c["at"]}"></picture></a>')
+def picture(url, name, alt, wide=False):
+    """No width here: every picture brings its own size, a smaller one for a phone.
+    A card that is alone under its company fills the row only where two others would fit beside each other."""
+    row = f'<source media="(min-width: 1274px)" srcset="{RAW}/{name}-wide.svg">' if wide else ""
+    return (f'<a href="{url}"><picture><source media="(max-width: 640px)" srcset="{RAW}/{name}-phone.svg">{row}'
+            f'<img src="{RAW}/{name}.svg" alt="{alt}"></picture></a>')
 
 
 def place(w):
     title = f'[{w["place"]}]({w["url"]}) · {w["role"]}' if "url" in w else w["place"]
     if "text" in w:
         return f'#### {title}\n\n{w["text"]}\n'
-    cards = " ".join(project(p, len(w["projects"]) == 1) for p in w["projects"])
+    cards = " ".join(picture(p["url"], f'project-{p["id"]}', f'{p["name"]}: {p["text"]}', len(w["projects"]) == 1) for p in w["projects"])
     return f'#### {title}\n\n<p align="center">{cards}</p>\n'
 
 
 def build():
-    buttons = " ".join(f'<a href="{url}"><img src="{RAW}/button-{name}.svg" height="40" alt="{label}"></a>' for name, label, url in WORK["links"])
-    certificates = " ".join(certificate(c) for c in WORK["certificates"])
+    buttons = " ".join(picture(url, f"button-{name}", label) for name, label, url in WORK["links"])
+    certificates = " ".join(picture(c["url"], f'cert-{c["id"]}', f'{c.get("full", c["name"])}, {c["at"]}') for c in WORK["certificates"])
     return "\n".join([
         scene("galaxy", WORK["links"][0][2], "Ashutosh Mishra, Engineer Monk. A turning galaxy: every active day on GitHub is a star, every year a spiral arm, today is the green one."),
         f'<div align="center">\n\n{buttons}\n\nI build AI agents and the infrastructure they run on, and I stay responsible for them once they are live.\n\n</div>\n',

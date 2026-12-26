@@ -54,8 +54,8 @@ def wrap(string, size, width, weight=400):
     return lines
 
 
-def card(w, h, seed, title, body, glow):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img"><title>{title.replace("&", "&amp;")}</title><defs>'
+def card(w, h, shown, seed, title, body, glow):  # shown: the width on the page, never more than the screen has
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{shown}" height="{h * shown / w:.0f}" role="img"><title>{title.replace("&", "&amp;")}</title><defs>'
             f'<linearGradient id="b" x2="1" y2="1"><stop offset="0" stop-color="#060914"/><stop offset="1" stop-color="{DEEP}"/></linearGradient>'
             f'<radialGradient id="g" gradientUnits="userSpaceOnUse" cx="{glow[0]}" cy="{glow[1]}" r="{glow[2]}"><stop offset="0" stop-color="#3a4fa8" stop-opacity=".42"/><stop offset="1" stop-color="#3a4fa8" stop-opacity="0"/></radialGradient>'
             f'<linearGradient id="e" x2="1" y2="1"><stop offset="0" stop-color="{DUST}" stop-opacity=".5"/><stop offset=".6" stop-color="{DUST}" stop-opacity=".16"/><stop offset="1" stop-color="{SAFFRON}" stop-opacity=".6"/></linearGradient>'
@@ -75,24 +75,25 @@ def project(p, seed, phone, wide):
     body = (sign(p["id"], x, y, size) + f'<path d="{text(p["name"], 20, top, big, 600)}" fill="{STAR}"/>'
             f'<path d="{"".join(text(line, 20, top + 27 + i * step, small, 400) for i, line in enumerate(lines))}" fill="{STAR}" opacity=".8"/>'
             f'<circle cx="24.5" cy="{foot - 5}" r="8" fill="{live}" opacity=".16"/><circle cx="24.5" cy="{foot - 5}" r="3.6" fill="{live}"/><path d="{text(p["tag"], 38, foot, 15, 500, .02)}" fill="{live}" opacity=".95"/>')
-    return card(w, h, seed, f'{p["name"]}: {p["text"]}', body, (x + size / 2, y + size / 2, size))
+    return card(w, h, 824 if wide and not phone else 410, seed, f'{p["name"]}: {p["text"]}', body, (x + size / 2, y + size / 2, size))
 
 
 def certificate(c, seed, phone):
-    w, h, shown, big, small, first, rows = (160, 188, 140, 19.5, 15, 95, 3) if phone else (230, 178, 202, 23, 16.5, 99, 2)
+    w, h, shown, big, small, first, rows = (148, 182, 128, 18.5, 14.5, 92, 3) if phone else (230, 178, 202, 23, 16.5, 99, 2)
     lines, room = wrap(c["name"], small, w - 26), advance(c.get("mark", ""), 12.5, 600) + 14
     assert len(lines) <= rows and max(advance(c["at"], big, 600), advance(c["by"], 13, 400)) < w - 26, (c["name"], lines)
     seal = f'<rect x="{w - 12 - room:.1f}" y="13" width="{room:.1f}" height="21" rx="10.5" fill="{SAFFRON}"/><path d="{text(c["mark"], w - 19, 28, 12.5, 600, 0, "end")}" fill="#1b0f00"/>' if "mark" in c else ""
     body = (sign(c["id"], 14, 13, 54 if phone else 60) + seal + f'<path d="{text(c["at"], 13, first, big, 600)}" fill="{SAFFRON}"/>'
             f'<path d="{"".join(text(line, 13, first + 21 + i * (small + 3), small, 400) for i, line in enumerate(lines))}" fill="{STAR}"/>'
             f'<path d="{text(c["by"], 13, h - 12, 13, 400)}" fill="{STAR}" opacity=".6"/>')
-    picture = card(w, h, seed, f'{c.get("full", c["name"])}, {c["at"]}', body, (43, 42, 74))
-    return picture.replace(f'width="{w}" height="{h}" role', f'width="{shown}" height="{h * shown / w:.0f}" role', 1)  # the page shows it at this size
+    return card(w, h, shown, seed, f'{c.get("full", c["name"])}, {c["at"]}', body, (43, 42, 74))
 
 
 def build():
     out = {f'cert-{c["id"]}{end}.svg': certificate(c, 60 + i, bool(end)) for i, c in enumerate(WORK["certificates"]) for end in ("", "-phone")}
     for i, (p, alone) in enumerate((p, len(place["projects"]) == 1) for place in WORK["work"] for p in place.get("projects", [])):
-        out[f'project-{p["id"]}.svg'] = project(p, 80 + i, False, alone)
-        out[f'project-{p["id"]}-phone.svg'] = project(p, 80 + i, True, alone)
+        out[f'project-{p["id"]}.svg'] = project(p, 80 + i, False, False)
+        out[f'project-{p["id"]}-phone.svg'] = project(p, 80 + i, True, False)
+        if alone:
+            out[f'project-{p["id"]}-wide.svg'] = project(p, 80 + i, False, True)
     return out
