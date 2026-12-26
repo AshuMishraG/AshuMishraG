@@ -71,10 +71,9 @@ NOT_ON_THE_GLOBE = {"HTML", "CSS", "SCSS", "Jupyter Notebook", "Makefile", "Dock
 
 
 def load_profile(offline=False, today=None):
-    """The words of the page. Places and titles appear on their own date, languages come from my own repositories."""
+    """The words of the page. The title changes on its own date, languages come from my own repositories."""
     today = today or dt.date.today().isoformat()
     profile = json.loads((HERE / "profile.json").read_text())
-    profile["worlds"] = [w for w in profile["worlds"] if w.get("starts", "") <= today]
     profile["line"] = max((day, line) for day, line in profile["line"].items() if day <= today)[1]
     for private in () if offline else (True, False):  # if the read-only key is missing or has run out, the public ones do
         try:
@@ -136,32 +135,6 @@ def text(string, x, y, size, weight=500, track=0.0, anchor="start"):
     for char in string:
         out.append(_outline(char, weight, (k, 0, 0, -k, x, y)))
         x += glyphs[cmap[ord(char)]].width * k + track * size
-    return "".join(out)
-
-
-def text_on_ellipse(string, cx, cy, rx, ry, middle, size, weight=500, track=0.08, lift=0.0):
-    """Lettering that follows the front of an orbit, like the names engraved on an orrery."""
-    _, glyphs, cmap, upm = _font(weight)
-    k = size / upm
-    steps = [glyphs[cmap[ord(c)]].width * k + track * size for c in string]
-
-    def speed(a):
-        return math.hypot(rx * math.sin(a), ry * math.cos(a))
-
-    angle, half = middle, sum(steps) / 2
-    while half > 0:
-        angle += 0.5 / speed(angle)
-        half -= 0.5
-    out = []
-    for char, step in zip(string, steps):
-        angle -= step / 2 / speed(angle)
-        px, py = cx + rx * math.cos(angle), cy + ry * math.sin(angle)
-        slope = math.atan2(-ry * math.cos(angle), rx * math.sin(angle))
-        c, s = math.cos(slope), math.sin(slope)
-        w = glyphs[cmap[ord(char)]].width * k
-        ox, oy = px - c * w / 2 - s * lift, py - s * w / 2 + c * lift
-        out.append(_outline(char, weight, (k * c, k * s, k * s, -k * c, ox, oy)))
-        angle -= step / 2 / speed(angle)
     return "".join(out)
 
 

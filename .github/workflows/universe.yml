@@ -1,6 +1,6 @@
 # Redraws the profile page and looks after itself. Nothing here needs a yearly update:
 # no third-party actions to age, no fixed versions, two sources for the numbers, and new years,
-# languages and places appear by themselves. If a run fails, the last good pictures stay online.
+# languages and titles appear by themselves. If a run fails, the last good pictures stay online.
 name: universe
 
 on:

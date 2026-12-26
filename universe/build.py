@@ -5,12 +5,10 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ProcessPoolExecutor
 
 import galaxy
-import orrery
-import ring
-import stack
+import panel
 from core import CALM, STILL, load_days, load_profile
 
-PARTS = {"galaxy": galaxy, "orrery": orrery, "stack": stack, "ring": ring}
+PARTS = {"galaxy": galaxy, "panel": panel}
 LIMIT = 900_000
 
 

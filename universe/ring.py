@@ -2,7 +2,7 @@
 import datetime as dt
 import math
 
-from core import CORE, SAFFRON, SKY_CSS, STAR, TODAY, frame, sky, text
+from core import CORE, SAFFRON, STAR, TODAY, text
 
 WEEKS = 52
 FACES = [  # top, side towards the light, side away from it
@@ -11,10 +11,8 @@ FACES = [  # top, side towards the light, side away from it
 ]
 
 
-def build(days, profile, phone=False):
-    w, h = (640, 640) if phone else (1280, 600)
-    cx, cy, scale = (320, 318, 262) if phone else (640, 296, 500)
-    pitch = math.radians(48 if phone else 30)
+def layer(days, cx, cy, scale, pitch=44, label=21, size=66):
+    pitch = math.radians(pitch)
     inner, outer, camera = 0.66, 1.0, 5.2
     today = dt.date.fromisoformat(max(days))
     span = [today - dt.timedelta(days=WEEKS * 7 - 1 - i) for i in range(WEEKS * 7)]
@@ -65,16 +63,15 @@ def build(days, profile, phone=False):
             if 0 < i / 7 < WEEKS - 2:
                 a = begin + (i / 7 + .5) * width
                 x, y = project(1.10 if math.sin(a) > -.12 else .575, a, 0)  # behind the ring they would be hidden, so they move inside
-                months.append(text(span[i + 6].strftime("%b"), x, y + 7, 21 if phone else 20, 450, .02, "middle"))
+                months.append(text(span[i + 6].strftime("%b"), x, y + 7, label, 450, .02, "middle"))
     active, total = sum(1 for c in counts if c), sum(counts)
-    size = 70 if phone else 84
-    css = SKY_CSS + ("@keyframes up{from{transform:scaleY(0)}}.up{transform-box:fill-box;transform-origin:50% 100%;animation:up .8s cubic-bezier(.2,1.3,.4,1) both}"
+    css = ("@keyframes up{from{transform:scaleY(0)}}.up{transform-box:fill-box;transform-origin:50% 100%;animation:up .8s cubic-bezier(.2,1.3,.4,1) both}"
                      "@keyframes run{0%,7%,100%{opacity:0}2%{opacity:.8}}.run{opacity:0;animation:run 13s linear infinite}")
     defs = f'<radialGradient id="hub"><stop offset="0" stop-color="{SAFFRON}" stop-opacity=".26"/><stop offset="1" stop-color="{SAFFRON}" stop-opacity="0"/></radialGradient>'
-    hub = cy + (12 if phone else 8)
-    body = (f'{sky(w, h, 31, 220 if phone else 360)}<ellipse cx="{cx}" cy="{cy}" rx="{scale * .8:.0f}" ry="{scale * .8 * math.sin(pitch):.0f}" fill="url(#hub)"/>'
+    hub = cy + 10
+    body = (f'<ellipse cx="{cx}" cy="{cy}" rx="{scale * .8:.0f}" ry="{scale * .8 * math.sin(pitch):.0f}" fill="url(#hub)"/>'
             f'<path d="{"".join(months)}" fill="{STAR}" opacity=".62"/>{"".join(b for _, b in boxes)}'
             f'<path d="{text(f"{total:,}", cx, hub, size, 600, 0, "middle")}" fill="{CORE}"/>'
-            f'<path d="{text("contributions in 52 weeks", cx, hub + 32, 22 if phone else 24, 450, .01, "middle")}" fill="{STAR}" opacity=".9"/>')
+            f'<path d="{text("contributions in 52 weeks", cx, hub + 31, label + 1, 450, .01, "middle")}" fill="{STAR}" opacity=".9"/>')
     title = f"The last 52 weeks as a ring of towers: {total:,} contributions on {active} active days"
-    return frame(w, h, title, css, defs, body)
+    return title, css, defs, body

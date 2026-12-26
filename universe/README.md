@@ -5,11 +5,11 @@ Draws the pictures on my profile page from public GitHub data. Plain Python, no 
 | File | Picture |
 |---|---|
 | `galaxy.py` | every active day is a star, every year a spiral arm, today is green |
-| `orrery.py` | the places I worked, oldest closest to the sun |
-| `stack.py` | the tech stack as a turning globe |
+| `panel.py` | the second picture: the next two side by side, on a phone one above the other |
+| `stack.py` | what I build with as a turning globe |
 | `ring.py` | the last 52 weeks as a ring of towers |
 | `core.py` | calendar, lettering, starfield, colours |
-| `profile.json` | the words; a place or title with a date appears by itself on that day |
+| `profile.json` | the words; a title with a date appears by itself on that day |
 
 ```sh
 pip install -r universe/requirements.txt
