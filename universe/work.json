@@ -14,10 +14,6 @@
     {"id": "matlab", "at": "MathWorks", "name": "MATLAB Onramp", "by": "Self-paced course", "url": "https://ashumishrag.github.io/Resume/MATLABOnRamp.pdf"},
     {"id": "simulink", "at": "MathWorks", "name": "Simulink Onramp", "by": "Self-paced course", "url": "https://ashumishrag.github.io/Resume/SIMULINKOnRamp.pdf"}
   ],
-  "more": [
-    {"id": "claude", "name": "Anthropic", "text": "14 courses: Claude API, Claude Code, MCP, AI Fluency and more.", "tag": "14 certificates", "url": "https://ashumishrag.github.io/Resume/Anthropic_Courses.pdf"},
-    {"id": "tennis", "name": "Table Tennis", "text": "Winner twice at VIT Bhopal, at the Aarambh and AdVITya fests.", "tag": "2 certificates", "url": "https://ashumishrag.github.io/Resume/Table_Tennis.pdf"}
-  ],
   "work": [
     {"place": "Own Health", "role": "Head of Engineering & AI", "url": "https://ownhealth.eu",
      "text": "The bank account for personal health data, **[live on Google Play](https://play.google.com/store/apps/details?id=com.ownhealth.app)**. An assistant that cites medical guidelines, documents and lab values turned into one timeline, and privacy that starts on the phone."},

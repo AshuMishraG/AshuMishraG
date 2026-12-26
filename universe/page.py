@@ -38,12 +38,11 @@ def place(w):
 def build():
     buttons = " ".join(f'<a href="{url}"><img src="{RAW}/button-{name}.svg" height="40" alt="{label}"></a>' for name, label, url in WORK["links"])
     certificates = " ".join(f'<a href="{c["url"]}"><img src="{RAW}/cert-{c["id"]}.svg" width="134" alt="{c.get("full", c["name"])}, {c["at"]}"></a>' for c in WORK["certificates"])
-    more = " ".join(project(p, False) for p in WORK["more"])
     return "\n".join([
         scene("galaxy", WORK["links"][0][2], "Ashutosh Mishra, Engineer Monk. A turning galaxy: every active day on GitHub is a star, every year a spiral arm, today is the green one."),
         f'<div align="center">\n\n{buttons}\n\nI build AI agents and the infrastructure they run on, and I stay responsible for them once they are live.\n\n</div>\n',
         scene("panel", "https://github.com/AshuMishraG?tab=repositories", f'Left, what I build with as a turning globe of words: {", ".join(STACK)}. Right, the last 52 weeks of contributions as a ring of towers, taller is busier, today is green.'),
-        f'### Certificates\n\n<p align="center">{certificates}</p>\n\n<p align="center">{more}</p>\n',
+        f'### Certificates\n\n<p align="center">{certificates}</p>\n',
         "### Projects\n",
         *(place(w) for w in WORK["work"]),
         '<div align="center"><sub>Drawn by <a href="https://github.com/AshuMishraG/AshuMishraG/tree/main/universe">my own code</a> from public data. It redraws itself every six hours.</sub></div>\n'])
