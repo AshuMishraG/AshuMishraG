@@ -24,6 +24,6 @@ page shows to readers who asked their system for less motion.
 
 `.github/workflows/universe.yml` redraws everything every six hours and puts it on the `output` branch.
 
-It needs no upkeep: a new year grows a new arm, languages from my public repositories join the globe, the numbers come from
+It needs no upkeep: a new year grows a new arm, languages from my own repositories join the globe, the numbers come from
 the profile page or, if that ever changes, from the API, and a failed run leaves the last good pictures online.
 Lettering: [Jost](https://github.com/indestructible-type/Jost), SIL Open Font License (`font/OFL.txt`).

@@ -40,9 +40,10 @@ def _year(year):
     return found
 
 
-def _ask(query):
-    """GitHub's official API, with the token every workflow run gets. That token sees public data only."""
-    token = os.environ.get("GITHUB_TOKEN")
+def _ask(query, private=False):
+    """GitHub's official API. The token of a workflow run sees public data only; UNIVERSE_TOKEN, a read-only key kept as a
+    secret, also sees my own private repositories. Only the names of languages are ever used from there."""
+    token = private and os.environ.get("UNIVERSE_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
         raise ValueError("no GITHUB_TOKEN")
     req = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": query}).encode(), {"Authorization": f"bearer {token}", "User-Agent": "universe"})
@@ -66,25 +67,27 @@ def _any_year(year):
             raise SystemExit(f"{year}: page: {first}; API: {second}. The old pictures stay online.") from second
 
 
-NOT_ON_THE_GLOBE = {"HTML", "CSS", "SCSS", "Jupyter Notebook", "Makefile", "Dockerfile", "Batchfile", "Mako", "PowerShell"}
+NOT_ON_THE_GLOBE = {"HTML", "CSS", "SCSS", "Jupyter Notebook", "Makefile", "Dockerfile", "Batchfile", "Mako", "PowerShell", "PLpgSQL"}
 
 
 def load_profile(offline=False, today=None):
-    """The words of the page. Places and titles appear on their own date, languages come from the public repositories."""
+    """The words of the page. Places and titles appear on their own date, languages come from my own repositories."""
     today = today or dt.date.today().isoformat()
     profile = json.loads((HERE / "profile.json").read_text())
     profile["worlds"] = [w for w in profile["worlds"] if w.get("starts", "") <= today]
     profile["line"] = max((day, line) for day, line in profile["line"].items() if day <= today)[1]
-    if not offline:
+    for private in () if offline else (True, False):  # if the read-only key is missing or has run out, the public ones do
         try:
-            repos = _ask(f'{{user(login:"{USER}"){{repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,orderBy:{{field:PUSHED_AT,direction:DESC}})'
-                         "{nodes{languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}}}")["repositories"]["nodes"]
+            repos = _ask(f'{{user(login:"{USER}"){{repositories(first:100,ownerAffiliations:OWNER,isFork:false,orderBy:{{field:PUSHED_AT,direction:DESC}})'
+                         "{nodes{languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}}}", private)["repositories"]["nodes"]
             size = {}
             for edge in (e for r in repos for e in r["languages"]["edges"]):
-                size[edge["node"]["name"]] = size.get(edge["node"]["name"], 0) + edge["size"]
-            new = [n for n, s in size.items() if s > 0.03 * sum(size.values()) and n not in NOT_ON_THE_GLOBE and n not in profile["stack"]]
+                if edge["node"]["name"] not in NOT_ON_THE_GLOBE:
+                    size[edge["node"]["name"]] = size.get(edge["node"]["name"], 0) + edge["size"]
+            new = [n for n, s in size.items() if s > 0.0125 * sum(size.values()) and n not in profile["stack"]]
             profile["stack"] += new
             print("languages added from the repositories:", ", ".join(new) or "none")
+            break
         except Exception as error:  # nice to have, never a reason to stop
             print("languages skipped:", error)
     return profile

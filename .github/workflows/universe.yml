@@ -21,6 +21,7 @@ concurrency:
 
 env:
   GITHUB_TOKEN: ${{ github.token }}
+  UNIVERSE_TOKEN: ${{ secrets.UNIVERSE_TOKEN }}  # optional, read-only: languages of my private repositories
 
 jobs:
   draw:
