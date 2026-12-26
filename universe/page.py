@@ -27,6 +27,12 @@ def project(p, alone):
             f'<img src="{name}.svg" width="{824 if alone else 410}" alt="{p["name"]}: {p["text"]}"></picture></a>')
 
 
+def certificate(c):  # no width here: the picture brings its own, so a phone gets two in a row and a desktop all four
+    name = f'{RAW}/cert-{c["id"]}'
+    return (f'<a href="{c["url"]}"><picture><source media="(max-width: 640px)" srcset="{name}-phone.svg">'
+            f'<img src="{name}.svg" alt="{c.get("full", c["name"])}, {c["at"]}"></picture></a>')
+
+
 def place(w):
     title = f'[{w["place"]}]({w["url"]}) · {w["role"]}' if "url" in w else w["place"]
     if "text" in w:
@@ -37,7 +43,7 @@ def place(w):
 
 def build():
     buttons = " ".join(f'<a href="{url}"><img src="{RAW}/button-{name}.svg" height="40" alt="{label}"></a>' for name, label, url in WORK["links"])
-    certificates = " ".join(f'<a href="{c["url"]}"><img src="{RAW}/cert-{c["id"]}.svg" width="134" alt="{c.get("full", c["name"])}, {c["at"]}"></a>' for c in WORK["certificates"])
+    certificates = " ".join(certificate(c) for c in WORK["certificates"])
     return "\n".join([
         scene("galaxy", WORK["links"][0][2], "Ashutosh Mishra, Engineer Monk. A turning galaxy: every active day on GitHub is a star, every year a spiral arm, today is the green one."),
         f'<div align="center">\n\n{buttons}\n\nI build AI agents and the infrastructure they run on, and I stay responsible for them once they are live.\n\n</div>\n',

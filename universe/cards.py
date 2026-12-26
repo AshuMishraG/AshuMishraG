@@ -30,8 +30,6 @@ SIGNS = {  # lines through points in a field of 100 by 100
     "physics": [[(16, 10), (84, 10)], [(50, 10), (26, 62)], [(26, 62), (38, 74), (26, 88), (13, 74), (26, 62)], [(50, 10), (50, 72)], [(50, 10), (76, 62)]],
     "supply": [[(50, 14), (18, 48), (30, 86), (70, 86), (82, 48), (50, 14)], [(18, 48), (82, 48)], [(50, 14), (30, 86)], [(50, 14), (70, 86)]],
     "iot": [[(32, 46), (68, 46), (68, 82), (32, 82), (32, 46)], [(34, 30), (50, 22), (66, 30)], [(22, 18), (50, 5), (78, 18)], [(32, 64), (14, 64)], [(68, 64), (86, 64)]],
-    "matlab": [[(8, 62), (30, 72), (46, 46), (60, 14), (74, 50), (92, 82)], [(8, 62), (34, 50), (46, 46)], [(30, 72), (54, 62), (74, 50)]],
-    "simulink": [[(8, 24), (36, 24), (36, 52), (8, 52), (8, 24)], [(64, 48), (92, 48), (92, 76), (64, 76), (64, 48)], [(36, 38), (50, 38), (50, 62), (64, 62)], [(78, 76), (78, 90), (22, 90), (22, 52)]],
 }
 
 
@@ -80,20 +78,20 @@ def project(p, seed, phone, wide):
     return card(w, h, seed, f'{p["name"]}: {p["text"]}', body, (x + size / 2, y + size / 2, size))
 
 
-def certificate(c, seed):
-    w, h = 160, 188
-    lines = wrap(c["name"], 15, 134)
-    assert len(lines) <= 3 and max(advance(c["at"], 19.5, 600), advance(c["by"], 12.5, 400)) < 134, (c["name"], lines)
-    room = advance(c.get("mark", ""), 12.5, 600) + 14
+def certificate(c, seed, phone):
+    w, h, shown, big, small, first, rows = (160, 188, 140, 19.5, 15, 95, 3) if phone else (230, 178, 202, 23, 16.5, 99, 2)
+    lines, room = wrap(c["name"], small, w - 26), advance(c.get("mark", ""), 12.5, 600) + 14
+    assert len(lines) <= rows and max(advance(c["at"], big, 600), advance(c["by"], 13, 400)) < w - 26, (c["name"], lines)
     seal = f'<rect x="{w - 12 - room:.1f}" y="13" width="{room:.1f}" height="21" rx="10.5" fill="{SAFFRON}"/><path d="{text(c["mark"], w - 19, 28, 12.5, 600, 0, "end")}" fill="#1b0f00"/>' if "mark" in c else ""
-    body = (sign(c["id"], 14, 13, 54) + seal + f'<path d="{text(c["at"], 13, 95, 19.5, 600)}" fill="{SAFFRON}"/>'
-            f'<path d="{"".join(text(line, 13, 116 + i * 18, 15, 400) for i, line in enumerate(lines))}" fill="{STAR}"/>'
-            f'<path d="{text(c["by"], 13, h - 13, 12.5, 400)}" fill="{STAR}" opacity=".6"/>')
-    return card(w, h, seed, f'{c.get("full", c["name"])}, {c["at"]}', body, (41, 40, 70))
+    body = (sign(c["id"], 14, 13, 54 if phone else 60) + seal + f'<path d="{text(c["at"], 13, first, big, 600)}" fill="{SAFFRON}"/>'
+            f'<path d="{"".join(text(line, 13, first + 21 + i * (small + 3), small, 400) for i, line in enumerate(lines))}" fill="{STAR}"/>'
+            f'<path d="{text(c["by"], 13, h - 12, 13, 400)}" fill="{STAR}" opacity=".6"/>')
+    picture = card(w, h, seed, f'{c.get("full", c["name"])}, {c["at"]}', body, (43, 42, 74))
+    return picture.replace(f'width="{w}" height="{h}" role', f'width="{shown}" height="{h * shown / w:.0f}" role', 1)  # the page shows it at this size
 
 
 def build():
-    out = {f'cert-{c["id"]}.svg': certificate(c, 60 + i) for i, c in enumerate(WORK["certificates"])}
+    out = {f'cert-{c["id"]}{end}.svg': certificate(c, 60 + i, bool(end)) for i, c in enumerate(WORK["certificates"]) for end in ("", "-phone")}
     for i, (p, alone) in enumerate((p, len(place["projects"]) == 1) for place in WORK["work"] for p in place.get("projects", [])):
         out[f'project-{p["id"]}.svg'] = project(p, 80 + i, False, alone)
         out[f'project-{p["id"]}-phone.svg'] = project(p, 80 + i, True, alone)
